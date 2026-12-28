@@ -1,0 +1,74 @@
+{
+  "inventory": {"selected": ["practice-1", "practice-2"]},
+  "review": {
+    "sources": [
+      {
+        "id": "local",
+        "kind": "training",
+        "title": "Original renderer exercise",
+        "file": "practice.pdf",
+        "locator": "Questions 1 and 2",
+        "evidence": "Both motions have a straight velocity graph. The trapezoid gives the displacement."
+      }
+    ],
+    "book_access_note": "Offline synthetic test only. No external research claimed.",
+    "questions": [
+      {
+        "id": "practice-1", "source": "Practice Q1",
+        "model": "Straight-line acceleration",
+        "conditions": "Constant acceleration, signed velocities on one axis.",
+        "solution": "Mean velocity is 5 m/s for 4 s, so the displacement is 20 m.",
+        "check": "Using a = 1.5 m/s² gives 2(4) + 0.75(16) = 20 m.",
+        "links": [{"cluster": "mean-v", "insight": "The straight line has mean height halfway between the two endpoint velocities."}]
+      },
+      {
+        "id": "practice-2", "source": "Practice Q2",
+        "model": "Vertical throw and return",
+        "conditions": "Uniform gravity with negligible drag, upward positive.",
+        "solution": "The endpoint velocities are equal and opposite. Their mean is zero.",
+        "check": "The upward and downward displacements cancel at the launch height.",
+        "links": [{"cluster":"mean-v","insight":"The endpoint rule uses signed velocities even at reversal."}]
+      }
+    ],
+    "clusters": [
+      {
+        "id": "mean-v", "signature": "constant acceleration | average signed endpoint velocities | displacement",
+        "reason": "Both velocity graphs are straight. The first question isolates the arithmetic without a sign change.",
+        "representative": "practice-1", "refs": ["local"]
+      }
+    ],
+    "decisions": [
+      {"candidate":"Vertical throw","decision":"merge","targets":["mean-v"],"reason":"A reversal changes the signs but preserves the same averaging rule."}
+    ]
+  },
+  "plan": {
+    "taxonomy": {
+      "taxonomy": [
+        {"id":"01","name_en":"Kinematics","order":2,"children":[
+          {"id":"01.02","name_en":"Constant Acceleration","order":2}
+        ]}
+      ]
+    },
+    "pages": [
+      {
+        "id":"mean-v", "topic":"01.02", "title":"Average Velocity Under Constant Acceleration",
+        "conclusion":"Average velocity is the arithmetic mean of the initial and final velocities.",
+        "equation":"\\bar{v}=\\frac{v_i+v_f}{2}",
+        "conditions":"Acceleration must be constant throughout the interval. Use signed velocities along the same axis, even if the object reverses direction.",
+        "diagram":{"file":"graph.pdf","page":1},
+        "proof":[
+          "Constant acceleration gives a straight line on a velocity–time graph. The signed area under the line is the displacement.",
+          "Dividing by the time interval gives the average velocity. The two triangular areas on either side of the dashed line cancel."
+        ],
+        "proof_math":"\\Delta x=v_i t+\\frac{1}{2}(v_f-v_i)t",
+        "source":"Practice Q1",
+        "question":{"file":"practice.pdf","page":1,"clip":[25,52,557,164],"remove":"1.","options_top":95},
+        "choice":"C",
+        "answer":[
+          "The cart’s average velocity is $(2+8)/2=5$ m/s.",
+          "It travels for 4 s, so its displacement is $5\\times4=20$ m."
+        ]
+      }
+    ]
+  }
+}

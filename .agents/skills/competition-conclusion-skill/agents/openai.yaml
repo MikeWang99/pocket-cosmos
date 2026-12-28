@@ -1,0 +1,4 @@
+interface:
+  display_name: "Competition Conclusion Skill"
+  short_description: "逐题分析竞赛真题，合并同类二级结论，生成图解式英文讲义"
+  default_prompt: "使用 $competition-conclusion-skill 逐题分析我选择的竞赛题，对照可核查的竞赛书和官方解析，聚类去重并按知识树生成英文二级结论 PDF。"

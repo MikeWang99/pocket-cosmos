@@ -1,0 +1,106 @@
+{
+  "profile": "Pocket Cosmos English B, Unit 05",
+  "pymupdf": "1.26.5",
+  "references": [
+    "F=ma 2016-Q18",
+    "F=ma 2016-Q20",
+    "BPhO 2022 R1-Q1(l)",
+    "F=ma 2010-Q24",
+    "F=ma 2014-Q21"
+  ],
+  "sha256_rgb_144dpi": [
+    "469e72c38c03299c3a9592ff653ac96b2c90c22b03fb338824a63bff49dba743",
+    "d7fd06c62ab30f15126a6de12f70cf12c24c7c438e83c1ddc494b1ae5252f347",
+    "b306c34b4542e5dd1828d5566539e6d16c261777daad1dee49826b9602e6b937",
+    "1d30fa523bdcd1a0e1edc824789587e8888d4c371740e32a23ce9fd2ada7f922",
+    "2834ea13692fc9d55f87fde0f0d32a7a3da6e3f3163a3236446bd98bca87003d"
+  ],
+  "layout_recipes": [
+    {
+      "topic": "05.01",
+      "diagram": "angular-area",
+      "question": {
+        "page": 10,
+        "clip": [
+          36.0,
+          535.5,
+          556.0,
+          711.5
+        ],
+        "remove": "18.",
+        "options_top": 608.5
+      }
+    },
+    {
+      "topic": "05.02",
+      "diagram": "tipping",
+      "question": {
+        "page": 12,
+        "clip": [
+          35.0,
+          66.0,
+          556.0,
+          317.5
+        ],
+        "remove": "20.",
+        "options_top": 211
+      }
+    },
+    {
+      "topic": "05.02",
+      "diagram": "rod",
+      "question": {
+        "page": 5,
+        "clip": [
+          85.5,
+          302,
+          526,
+          565
+        ],
+        "remove": "l)"
+      }
+    },
+    {
+      "topic": "05.03",
+      "diagram": "cutout",
+      "question": {
+        "page": 10,
+        "clip": [
+          38.5,
+          63.5,
+          556.0,
+          278.0
+        ],
+        "remove": "24.",
+        "options_top": 189
+      }
+    },
+    {
+      "topic": "05.04",
+      "diagram": "pulley",
+      "question": {
+        "page": 12,
+        "clip": [
+          35.0,
+          66.0,
+          557.0,
+          360.5
+        ],
+        "remove": "21.",
+        "options_top": 255,
+        "side": {
+          "split": 142,
+          "stem_end": 139,
+          "diagram": [
+            192,
+            153,
+            426,
+            253
+          ],
+          "choice_right": 193,
+          "scale": 1.13
+        }
+      }
+    }
+  ]
+}
