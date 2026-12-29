@@ -14,7 +14,8 @@
 
 - **plan.pages[]** 每条 id 等于簇 ID。topic 用知识树的二级规范 ID（如 05.03），不能填显示名。输入用实际 taxonomy JSON，结构见样例 plan.taxonomy。优先 `--taxonomy`，其次计划内的 taxonomy，最后在项目中找 `website-production/src/data/pocket_cosmos_physics_taxonomy_v1.json`。核对 `src/topic-practice/catalog.ts` 的展示编号。当前根节点 16、14、15 显示为 14、15、16。若站点变更，在树文件顶层提供 display_codes 映射。按真实树的 order 和 name_en 渲染。没有足够材料的节点留空并说明原因，不虚构知识点。
 - **标题与推导**。title、conclusion、conditions、proof（两段英文字符串）、diagram。可加 equation 或 note，两者互斥，另可加 proof_math。正文数学用单个美元符号包围，独立公式不加美元符号。JSON 中反斜杠写两次。分式分子分母用花括号。字形缺失须修正，不能静默替换变量。
-- **示意图**。内置 angular-area、tipping、rod、cutout、pulley 分别对应角速度图、滑动与倾覆、碗中杆、挖孔圆盘和有质量滑轮。其他关系使用对象 `{"file":"model.pdf","page":1,"clip":[0,0,192,130]}`。可使用紧裁的 PDF、SVG 或清晰 PNG。优先用矢量图，精确绘制受力和几何，不拉伸图像。自制示意图只放推导区。
+- **示意图**。内置 angular-area、tipping、rod、cutout、pulley 分别对应角速度图、滑动与倾覆、碗中杆、挖孔圆盘和有质量滑轮。其他关系使用对象 `{"file":"model.pdf","page":1,"clip":[0,0,192,130]}`。可使用紧裁的 PDF、SVG 或清晰 PNG。优先用矢量图，精确绘制受力和几何，不拉伸图像。自制推导图只放推导区。新稿的质心标注用 rod-cm 或 tipping-cm。原版 rod 和 tipping 保留给旧稿复刻。cutout 的 C 是孔心，保留原名。
+- **独立速查区**。可选页面字段 `quick_reference`，例如 `{"title":"Moments of inertia for uniform bodies","file":"inertia.pdf","page":1}`。file 是只含表格内容的紧裁矢量 PDF，也可指定 clip。排版器在 Answer 后添加 Quick Reference 及右侧主题，表格按正文宽度等比放置。保持表中文字可读，表格不要自带重复标题或通栏黑线。未提供时沿用原布局。
 - **例题**。source 写短出处。question 指向本地原卷。选择题 choice 写不带括号的字母。answer 是短段落和可选的 `{"math":"..."}` 对象组成的数组。题号只在右侧出现一次。
 - **页脚**。优先传 `--framework` 指向原 A4 框架或同版讲义，否则自动查找 `website-production/pdf_export/framework.pdf`。只取最下方品牌，不携带原页码。缺模板时用 `--draft-footer` 生成明确说明的预览，不能声称与定稿一致。
 
@@ -26,6 +27,10 @@ question.file 和 diagram.file 相对 plan.json 所在目录解析，也接受�
 - **选择题**。增加 options_top，填入题干及其配图区域的下界 y 值，在首选项之前。脚本按第一个选项上方 5 pt 分离，重新对齐选项并间隔 8 pt。默认选项为 (A) 至 (E)，其他形式显式传 labels 数组。原题按同一比例排版，常规放大上限 1.055。
 - **图与选项并排**。只在原版布局过高且图、选项可安全分开时加 side。split 是题干与图间的空白 y，stem_end 是题干裁切底边，diagram 是原卷中的图框，choice_right 是选项区域右界，scale 是原图倍率，center 为图中心距 L 的距离。实测参数见 [转动版布局记录](../assets/rotation-baseline.json) 最后一条。换试卷必须重新测量。
 - **扫描件、双栏或复杂片段**。先在局部工作副本上精确裁去重复编号，保留原有文字、数据和图，按阅读顺序紧裁拼接，再用 `"trimmed":true`。该模式不再自动删号和拆选项，必须逐项视觉比对。勿使用白色遮盖把私密信息或其他题目留在 PDF 隐藏内容中。
+
+## 审稿检查
+
+audit.py 检查 proof 两段是否完整，提示可疑的质心混写和一题一页的情况。提示只用于定位。逐一核实物理含义，检查嵌入的矢量图、速查表和原题符号映射。脚本无法判定推导是否证明结论，或一个候选是否值得单列。
 
 ## 复现与故障处理
 

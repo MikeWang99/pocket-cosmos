@@ -135,6 +135,20 @@ def compose(d, topic, base, use_fallback):
     qend = place_question(base, d['question'], ex+9, placements)
     ans_end = answer(d, qend+19)
     ensure(ans_end < H-58, f'Answer overflow by {ans_end-H+58:.1f} pt. Edit or change the example.')
+    if 'quick_reference' in d:
+        spec = d['quick_reference']
+        heading = 'Quick Reference'
+        title = spec['title'].strip()
+        ensure(title and wid(title,Tb,11.4)+wid(heading,Tb,HEAD)+16 <= w,
+               'Shorten the Quick Reference title')
+        table, clip = open_part(base, spec)
+        baseline = ans_end+23
+        top = baseline+8
+        bottom = top+w*clip.height/clip.width
+        ensure(bottom < H-58, 'Quick Reference overflow. Shorten or relocate the table.')
+        subhead(heading, baseline)
+        tx(R, baseline, title, 11.4, Tb, mut, 1)
+        placements.append((fitz.Rect(L, top, R, bottom), table, clip))
     line(L, H-40, R, H-40, BLACK, WEIGHT)
     if use_fallback:
         style.c.setFillColor(style.color('#25303a'))

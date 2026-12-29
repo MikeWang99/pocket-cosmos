@@ -1,5 +1,8 @@
 """Offline integration test. Synthetic questions only, no live database access."""
 from copy import deepcopy
+import fitz
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -78,6 +81,36 @@ def run(base):
     bad = deepcopy(plan)
     bad['pages'][0]['answer'] *= 16
     reject(lambda:make(bad),'Answer overflow')
+    bad = deepcopy(plan)
+    bad['pages'][0]['proof'][1] = ' '
+    reject(lambda:audit(inv,review,bad),'nonempty derivation')
+    probe = deepcopy(plan)
+    pg = probe['pages'][0]
+    pg['answer'].append(r'$I_G$, $\mathbf{L}_C$, $v_{cm}$, $T_C$, $G$ and $I_{\mathrm{CM}}$.')
+    output = StringIO()
+    with redirect_stdout(output):
+        audit(inv,review,probe)
+    report = output.getvalue()
+    assert all(t in report for t in ('I_G',r'\mathbf{L}_C','v_{cm}'))
+    assert 'T_C' not in report and r'I_{\mathrm{CM}}' not in report
+    # Use a small table as a separate object. Check reading order in the rendered page.
+    table = Canvas(str(base/'table.pdf'), pagesize=(490,40))
+    table.drawString(10,17,'Uniform acceleration')
+    table.showPage()
+    table.save()
+    extra = deepcopy(plan)
+    pg = extra['pages'][0]
+    pg['quick_reference'] = {'file':'table.pdf','title':'Kinematics'}
+    audit(inv,review,extra)
+    data = make(extra)
+    check(data,1)
+    with fitz.open(stream=data,filetype='pdf') as doc:
+        p = doc[0]
+        assert p.search_for('Answer')[0].y1 < p.search_for('Quick Reference')[0].y0
+        assert p.search_for('Quick Reference')[0].y1 < p.search_for('Uniform acceleration')[0].y0
+    pg['quick_reference']['file'] = 'graph.pdf'
+    reject(lambda:audit(inv,review,extra),'reference table')
+    reject(lambda:make(extra),'Quick Reference overflow')
     tree = {'taxonomy':[{'id':'16','name_en':'AC','children':[{'id':'16.01','name_en':'AC'}]}]}
     if topics(tree)['16.01'][1] != '14.01':
         raise AssertionError('Canonical vs display topic')

@@ -32,6 +32,41 @@ def normalized(text):
     return re.sub(r'[\s_–—.,:|/-]+','',text)
 
 
+# C and G can be genuine points. Flag aliases in authored copy for review only.
+CM_ALIAS = re.compile(
+    r'(?<![A-Za-z])(?:\\(?:mathbf|vec)\{[ILvra]\}|[ILvra])\s*_\s*'
+    r'(?:[CG](?![A-Za-z])|\{(?:[CG]|[Cc][Mm]|\\(?:rm\s+[Cc][Mm]|mathrm\{cm\}))\})'
+)
+
+
+def review_page(page):
+    key = page['id']
+    proof = page.get('proof')
+    require(isinstance(proof, list) and len(proof) == 2
+            and all(isinstance(t, str) and t.strip() for t in proof),
+            key+': supply two nonempty derivation steps')
+    require(proof[0].strip() != proof[1].strip(), key+': repeated derivation step')
+    fields = ('title','conditions','conclusion','equation','note','proof_math')
+    text = [page.get(k) or '' for k in fields] + proof
+    text += [v.get('math','') if isinstance(v,dict) else v for v in page.get('answer',[])]
+    aliases = sorted(set(CM_ALIAS.findall(' '.join(text))))
+    if aliases:
+        print('Review notation',key,', '.join(aliases),
+              '— use upright CM only for the center of mass. Preserve named points.')
+    if page.get('diagram') in ('rod','tipping'):
+        print('Review diagram',key,'— legacy G label. Use the -cm variant for new work.')
+    if 'quick_reference' in page:
+        spec = page['quick_reference']
+        require(isinstance(spec,dict), key+': invalid quick_reference')
+        filled(spec,'title file',key+' quick_reference')
+        diagram = page['diagram']
+        if isinstance(diagram, dict):
+            def part(obj):
+                return Path(obj['file']), obj.get('page',1), obj.get('clip')
+            require(part(spec) != part(diagram),
+                    key+': do not reuse the derivation diagram as a reference table')
+
+
 def audit(inventory, review, plan):
     selected = inventory['selected']
     require(selected and isinstance(selected,list) and all(isinstance(k,str) and k.strip() for k in selected),
@@ -75,7 +110,8 @@ def audit(inventory, review, plan):
     signatures, headings = {}, {}
     for key, cl in clusters.items():
         page = pages[key]
-        filled(page,'title topic source',key)
+        filled(page,'title topic source conclusion',key)
+        review_page(page)
         filled(cl,'signature reason representative',key)
         for seen, value in ((signatures,cl['signature']),(headings,page['title'])):
             norm = normalized(value)
@@ -103,6 +139,8 @@ def audit(inventory, review, plan):
         require(set(merge.get('targets',[]))<=set(clusters), 'Unknown decision target')
     print(f'{len(selected)} reviewed, {len(skipped)} with no reusable result, '
           f'{len(clusters)} distinct signatures, {sum(not v for v in members.values())} extensions')
+    if len(selected)>1 and len(selected)==len(members) and all(len(s)==1 for s in members.values()):
+        print('Review selection: one page per question. Confirm independent teaching value or a preselected example set.')
     for key, ids in members.items():
         print(key, len(ids), ', '.join(sorted(ids)))
     return members

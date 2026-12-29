@@ -10,6 +10,8 @@ def draw(canvas, key, x, y):
     c = canvas
     if key == 'angular-area':
         area_graph(x + 96, y + 65)
+    elif key in ('rod-cm', 'tipping-cm'):
+        sketch(x + 96, y + 65, key[:-3], 0.965, cm=True)
     elif key in ('cutout', 'tipping', 'rod', 'pulley'):
         sketch(x + 96, y + 65, key, 0.965)
     else:
@@ -49,7 +51,7 @@ def path(coords, f=tint, edge=accent):
     c.drawPath(p, fill=1, stroke=1)
     c.restoreState()
 
-def sketch(cx, cy, key, scale=1):
+def sketch(cx, cy, key, scale=1, cm=False):
     c.saveState()
     c.translate(cx - scale * M, (1 - scale) * H - cy + scale * 365)
     c.scale(scale, scale)
@@ -149,7 +151,10 @@ def sketch(cx, cy, key, scale=1):
         point(G)
         point(B)
         point(F, warm)
-        lbl((G[0] + 9, G[1] - 7), 'G', 12)
+        if cm:
+            lbl((G[0] + 13, G[1] - 7), r'\mathrm{CM}', 10.6)
+        else:
+            lbl((G[0] + 9, G[1] - 7), 'G', 12)
         lbl((G[0] - 14, 32), 'mg', 11.7, warm)
         lbl(loc(-8, 11), 'H', 11.5, accent)
         lbl((B[0] + 4, B[1] - 10), 'B', 11.2)
@@ -195,7 +200,10 @@ def sketch(cx, cy, key, scale=1):
         lbl((B[0] + 30, O[1] - 7.6), '\\theta', 11)
         lbl((P[0] + 1, P[1] - 10), 'P', 12, warm)
         lbl((O[0] - 10, O[1] - 6), 'O', 11.4)
-        lbl((G[0] - 8, G[1] - 7.4), 'G', 11.4)
+        if cm:
+            lbl((G[0] - 14, G[1] - 7.4), r'\mathrm{CM}', 10.6)
+        else:
+            lbl((G[0] - 8, G[1] - 7.4), 'G', 11.4)
         lbl((G[0] + 12, G[1] + 41), 'mg', 11.7, warm)
         lbl((A[0] - 9, A[1] + 5), 'A', 11.8)
         lbl((B[0] + 8, B[1] + 7), 'B', 11.8)
